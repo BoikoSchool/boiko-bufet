@@ -1,0 +1,261 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  font-family: "Arial", sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  color: #ffd700;
+}
+
+.header {
+  background: linear-gradient(90deg, #000000 0%, #333333 50%, #000000 100%);
+  text-align: center;
+  padding: 20px 0;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+  border-bottom: 3px solid #ffd700;
+}
+
+.header h1 {
+  font-size: 3.5em;
+  font-weight: bold;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+  letter-spacing: 2px;
+}
+
+.container {
+  display: flex;
+  height: calc(100vh - 120px);
+  gap: 20px;
+  padding: 20px;
+}
+
+.column {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 15px;
+  border: 2px solid #ffd700;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.2);
+}
+
+.scrolling-content {
+  animation: scroll 90s linear infinite;
+  padding: 30px;
+}
+
+.column:nth-child(2) .scrolling-content {
+  animation: scroll 120s linear infinite;
+  animation-delay: 5s;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+.category {
+  margin-bottom: 40px;
+}
+
+.category-title {
+  font-size: 2.8em;
+  font-weight: bold;
+  color: #ffd700;
+  text-align: center;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 215, 0, 0.1) 50%,
+    transparent 100%
+  );
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  margin-bottom: 12px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 215, 0, 0.05) 0%,
+    rgba(255, 215, 0, 0.15) 50%,
+    rgba(255, 215, 0, 0.05) 100%
+  );
+  border-radius: 8px;
+  border-left: 4px solid #ffd700;
+  transition: all 0.3s ease;
+}
+
+.menu-item:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 215, 0, 0.1) 0%,
+    rgba(255, 215, 0, 0.25) 50%,
+    rgba(255, 215, 0, 0.1) 100%
+  );
+  transform: translateX(5px);
+}
+
+.item-name {
+  font-size: 1.8em;
+  color: #ffffff;
+  font-weight: 500;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+  flex: 1;
+  margin-right: 20px;
+}
+
+.item-price {
+  font-size: 2.2em;
+  font-weight: bold;
+  color: #ffd700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  min-width: 100px;
+  text-align: right;
+}
+
+.item-price::after {
+  content: " ₴";
+  font-size: 0.9em;
+}
+
+/* Градиент-оверлей для плавних переходів */
+.column::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
+  z-index: 1;
+}
+
+.column::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  z-index: 1;
+}
+
+/* Анимация появления */
+.menu-item {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Базовий стиль – для ноутбуків і невеликих екранів */
+.header h1 {
+  font-size: 3.5em;
+  letter-spacing: 2px;
+}
+
+.category-title {
+  font-size: 2.8em;
+  letter-spacing: 1px;
+}
+
+.item-name {
+  font-size: 1.8em;
+  letter-spacing: 0.5px;
+}
+
+.item-price {
+  font-size: 2.2em;
+}
+
+/* Для екранів від 1200px (звичайні монітори) */
+@media screen and (min-width: 1200px) {
+  .header h1 {
+    font-size: 4.5em;
+    letter-spacing: 3px;
+  }
+
+  .category-title {
+    font-size: 3.2em;
+    letter-spacing: 2px;
+  }
+
+  .item-name {
+    font-size: 2.2em;
+    letter-spacing: 1px;
+  }
+
+  .item-price {
+    font-size: 2.6em;
+  }
+}
+
+/* Для екранів від 1600px (великі монітори в їдальні) */
+@media screen and (min-width: 1600px) {
+  .header h1 {
+    font-size: 6em;
+    letter-spacing: 6px;
+  }
+
+  .category-title {
+    font-size: 4em;
+    letter-spacing: 4px;
+  }
+
+  .item-name {
+    font-size: 2.8em;
+    letter-spacing: 2px;
+  }
+
+  .item-price {
+    font-size: 3em;
+  }
+}
+
+/* Для екранів від 1920px (плазми, проектори) */
+@media screen and (min-width: 1920px) {
+  .header h1 {
+    font-size: 7em;
+    letter-spacing: 8px;
+  }
+
+  .category-title {
+    font-size: 4.5em;
+    letter-spacing: 5px;
+  }
+
+  .item-name {
+    font-size: 3.2em;
+    letter-spacing: 2.5px;
+  }
+
+  .item-price {
+    font-size: 3.5em;
+  }
+}
